@@ -1,16 +1,17 @@
 package secretManager
 
 import (
-	secretmanager "cloud.google.com/go/secretmanager/apiv1"
 	"context"
 	"encoding/json"
 	"fmt"
+	"reflect"
+	"strings"
+
+	secretmanager "cloud.google.com/go/secretmanager/apiv1"
+	"cloud.google.com/go/secretmanager/apiv1/secretmanagerpb"
 	"github.com/orchestd/configurations/credentials"
 	"github.com/pkg/errors"
 	"golang.org/x/sync/errgroup"
-	secretmanagerpb "google.golang.org/genproto/googleapis/cloud/secretmanager/v1"
-	"reflect"
-	"strings"
 )
 
 type credentialsFromSecretManager struct {
